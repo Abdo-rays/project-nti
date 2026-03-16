@@ -1,0 +1,30 @@
+<div class="min-h-screen bg-gray-50 py-12">
+  <div class="container mx-auto px-4">
+    <h1 class="text-5xl font-extrabold mb-12 text-center text-gray-800">Our Delicious Products</h1>
+
+    <ng-container *ngIf="products$ | async as products">
+      <div *ngIf="products.length > 0; else empty" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div *ngFor="let product of products" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transform hover:scale-105 transition duration-300">
+          <div class="relative">
+            <img [src]="product.thumbnail" [alt]="product.name" class="w-full h-56 object-cover">
+            <div class="absolute top-4 right-4 bg-red-500 text-white px-2 py-1 rounded-full text-sm font-bold">Hot</div>
+          </div>
+          <div class="p-6">
+            <h2 class="text-2xl font-bold mb-2 text-gray-800">{{ product.name }}</h2>
+            <p class="text-gray-600 mb-4 line-clamp-2">{{ product.description }}</p>
+            <div class="flex flex-col gap-3">
+              <span class="text-3xl font-bold text-green-600">${{ product.price }}</span>
+              <div class="flex gap-3">
+                <button (click)="addToCart(product)" class="flex-1 bg-green-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-600 transition duration-300">Add to Cart</button>
+                <a [routerLink]="['/product', product.id]" class="flex-1 text-center bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:from-blue-600 hover:to-purple-700 transition duration-300">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ng-template #empty>
+        <div class="text-center text-gray-600">No products found.</div>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>
